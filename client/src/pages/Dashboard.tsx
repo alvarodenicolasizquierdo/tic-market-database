@@ -15,6 +15,7 @@ import {
   FileText
 } from 'lucide-react';
 import { Link } from 'wouter';
+import PositioningMatrix from '@/components/PositioningMatrix';
 
 export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -186,7 +187,17 @@ export default function Dashboard() {
             </div>
           </Card>
 
+          {/* Positioning Matrix */}
+          <div className="mb-8">
+            <h3 className="text-2xl font-bold mb-4">Competitive Positioning Matrix</h3>
+            <p className="text-muted-foreground mb-6">
+              Companies positioned by workflow integration depth and network effects strength. Click any bubble to view details.
+            </p>
+            <PositioningMatrix />
+          </div>
+
           {/* Companies Grid */}
+          <h3 className="text-2xl font-bold mb-4">All Companies</h3>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {filteredCompanies.map((company) => (
               <Link key={company.id} href={`/company/${company.id}`}>
