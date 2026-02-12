@@ -1,5 +1,5 @@
 import { companies, Company } from '@/data/companies';
-import { Link } from 'wouter';
+import { useLocation } from 'wouter';
 import { useState } from 'react';
 
 // Map quadrants to coordinates
@@ -84,35 +84,32 @@ export default function PositioningMatrix() {
 
           return (
             <g key={company.id}>
-              <Link href={`/company/${company.id}`}>
-                <a>
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r={isHovered ? radius * 1.2 : radius}
-                    fill={color}
-                    fillOpacity={isHovered ? 0.9 : 0.7}
-                    stroke={isHovered ? 'oklch(0.98 0.01 240)' : color}
-                    strokeWidth={isHovered ? 0.4 : 0.2}
-                    className="cursor-pointer transition-all duration-200"
-                    onMouseEnter={() => setHoveredCompany(company)}
-                    onMouseLeave={() => setHoveredCompany(null)}
-                  />
-                  {(isHovered || company.fundingAmount > 500) && (
-                    <text
-                      x={x}
-                      y={y - radius - 1}
-                      fontSize="2.5"
-                      fill="oklch(0.92 0.01 240)"
-                      textAnchor="middle"
-                      fontWeight="600"
-                      className="pointer-events-none"
-                    >
-                      {company.name}
-                    </text>
-                  )}
-                </a>
-              </Link>
+              <circle
+                cx={x}
+                cy={y}
+                r={isHovered ? radius * 1.2 : radius}
+                fill={color}
+                fillOpacity={isHovered ? 0.9 : 0.7}
+                stroke={isHovered ? 'oklch(0.98 0.01 240)' : color}
+                strokeWidth={isHovered ? 0.4 : 0.2}
+                className="cursor-pointer transition-all duration-200"
+                onMouseEnter={() => setHoveredCompany(company)}
+                onMouseLeave={() => setHoveredCompany(null)}
+                onClick={() => window.location.href = `/company/${company.id}`}
+              />
+              {(isHovered || company.fundingAmount > 500) && (
+                <text
+                  x={x}
+                  y={y - radius - 1}
+                  fontSize="2.5"
+                  fill="oklch(0.92 0.01 240)"
+                  textAnchor="middle"
+                  fontWeight="600"
+                  className="pointer-events-none"
+                >
+                  {company.name}
+                </text>
+              )}
             </g>
           );
         })}
