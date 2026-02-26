@@ -1,10 +1,8 @@
 import { Link } from 'wouter';
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { 
-  ArrowLeft, 
-  TrendingUp, 
+import {
+  TrendingUp,
   AlertTriangle,
   Target,
   DollarSign
@@ -22,28 +20,22 @@ export default function Analysis() {
   const tacticalThreats = companies.filter(c => c.threatLevel === 'tactical');
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       {/* Header */}
-      <div className="bg-card border-b border-border">
-        <div className="container py-6">
-          <Link href="/">
-            <Button variant="ghost" className="mb-4">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Dashboard
-            </Button>
-          </Link>
-          
-          <h1 className="text-4xl font-bold mb-2">Market Analysis</h1>
+      <section className="relative overflow-hidden bg-sgs-dark py-12">
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
+        <div className="relative container">
+          <h1 className="font-display text-3xl font-bold mb-2">Market Analysis</h1>
           <p className="text-muted-foreground">
             Strategic insights and competitive positioning in the TIC sector
           </p>
         </div>
-      </div>
+      </section>
 
       <div className="container py-8 space-y-8">
         {/* Key Insights */}
         <Card className="card-elevated p-6">
-          <h2 className="text-2xl font-bold mb-4 flex items-center">
+          <h2 className="font-display text-2xl font-bold mb-4 flex items-center">
             <TrendingUp className="mr-2 h-6 w-6 text-primary" />
             Executive Summary
           </h2>
@@ -61,7 +53,7 @@ export default function Analysis() {
 
         {/* Funding Comparison Chart */}
         <Card className="card-elevated p-6">
-          <h2 className="text-2xl font-bold mb-4 flex items-center">
+          <h2 className="font-display text-2xl font-bold mb-4 flex items-center">
             <DollarSign className="mr-2 h-6 w-6 text-success" />
             Funding Landscape
           </h2>
@@ -83,7 +75,7 @@ export default function Analysis() {
 
         {/* VC Funding Trajectory */}
         <Card className="card-elevated p-6">
-          <h2 className="text-2xl font-bold mb-4 flex items-center">
+          <h2 className="font-display text-2xl font-bold mb-4 flex items-center">
             <TrendingUp className="mr-2 h-6 w-6 text-warning" />
             Venture Capital Trajectory
           </h2>
@@ -105,7 +97,7 @@ export default function Analysis() {
 
         {/* Major Omissions */}
         <Card className="card-elevated p-6">
-          <h2 className="text-2xl font-bold mb-4 flex items-center">
+          <h2 className="font-display text-2xl font-bold mb-4 flex items-center">
             <AlertTriangle className="mr-2 h-6 w-6 text-danger" />
             Critical Market Omissions
           </h2>
@@ -145,7 +137,7 @@ export default function Analysis() {
 
         {/* Competitive Quadrants */}
         <Card className="card-elevated p-6">
-          <h2 className="text-2xl font-bold mb-4 flex items-center">
+          <h2 className="font-display text-2xl font-bold mb-4 flex items-center">
             <Target className="mr-2 h-6 w-6 text-primary" />
             Competitive Positioning Matrix
           </h2>
@@ -218,7 +210,7 @@ export default function Analysis() {
 
         {/* Threat Assessment */}
         <Card className="card-elevated p-6">
-          <h2 className="text-2xl font-bold mb-4 flex items-center">
+          <h2 className="font-display text-2xl font-bold mb-4 flex items-center">
             <AlertTriangle className="mr-2 h-6 w-6 text-danger" />
             Strategic Threat Assessment
           </h2>
@@ -232,7 +224,7 @@ export default function Analysis() {
               <div className="space-y-2">
                 {structuralThreats.map(c => (
                   <Link key={c.id} href={`/company/${c.id}`}>
-                    <div className="p-3 bg-[oklch(0.65_0.22_25)]/10 border border-[oklch(0.65_0.22_25)]/30 rounded hover:bg-[oklch(0.65_0.22_25)]/20 transition-colors cursor-pointer">
+                    <div className="p-3 bg-destructive/10 border border-destructive/30 rounded hover:bg-destructive/20 transition-colors cursor-pointer">
                       <div className="font-medium">{c.name}</div>
                       <div className="text-xs text-muted-foreground mt-1">{c.strategicPosition.slice(0, 120)}...</div>
                     </div>
@@ -249,7 +241,7 @@ export default function Analysis() {
               <div className="space-y-2">
                 {hybridThreats.map(c => (
                   <Link key={c.id} href={`/company/${c.id}`}>
-                    <div className="p-3 bg-[oklch(0.65_0.22_25)]/10 border border-[oklch(0.65_0.22_25)]/30 rounded hover:bg-[oklch(0.65_0.22_25)]/20 transition-colors cursor-pointer">
+                    <div className="p-3 bg-destructive/10 border border-destructive/30 rounded hover:bg-destructive/20 transition-colors cursor-pointer">
                       <div className="font-medium">{c.name}</div>
                       <div className="text-xs text-muted-foreground mt-1">{c.strategicPosition.slice(0, 120)}...</div>
                     </div>
@@ -266,7 +258,7 @@ export default function Analysis() {
               <div className="space-y-2">
                 {networkThreats.map(c => (
                   <Link key={c.id} href={`/company/${c.id}`}>
-                    <div className="p-3 bg-[oklch(0.75_0.15_85)]/10 border border-[oklch(0.75_0.15_85)]/30 rounded hover:bg-[oklch(0.75_0.15_85)]/20 transition-colors cursor-pointer">
+                    <div className="p-3 bg-warning/10 border border-warning/30 rounded hover:bg-warning/20 transition-colors cursor-pointer">
                       <div className="font-medium">{c.name}</div>
                       <div className="text-xs text-muted-foreground mt-1">{c.strategicPosition.slice(0, 120)}...</div>
                     </div>
@@ -283,7 +275,7 @@ export default function Analysis() {
               <div className="space-y-2">
                 {tacticalThreats.map(c => (
                   <Link key={c.id} href={`/company/${c.id}`}>
-                    <div className="p-3 bg-[oklch(0.65_0.18_155)]/10 border border-[oklch(0.65_0.18_155)]/30 rounded hover:bg-[oklch(0.65_0.18_155)]/20 transition-colors cursor-pointer">
+                    <div className="p-3 bg-accent-green/10 border border-accent-green/30 rounded hover:bg-accent-green/20 transition-colors cursor-pointer">
                       <div className="font-medium">{c.name}</div>
                       <div className="text-xs text-muted-foreground mt-1">{c.strategicPosition.slice(0, 120)}...</div>
                     </div>

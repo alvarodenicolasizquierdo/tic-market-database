@@ -40,60 +40,88 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  
-  /* Financial Terminal Modernism - Custom colors */
-  --color-success: oklch(0.65 0.18 155);
-  --color-warning: oklch(0.75 0.15 85);
-  --color-danger: oklch(0.65 0.22 25);
+
+  /* CARLOS Hub brand colors */
+  --color-sgs-orange: hsl(20 90% 54%);
+  --color-sgs-dark: hsl(240 33% 14%);
+  --color-sgs-charcoal: hsl(210 32% 24%);
+  --color-accent-blue: hsl(204 70% 53%);
+  --color-accent-green: hsl(145 63% 42%);
+  --color-accent-purple: hsl(282 44% 47%);
+  --color-accent-orange: hsl(20 90% 54%);
+  --color-success: hsl(145 63% 42%);
+  --color-warning: hsl(45 93% 47%);
+  --color-danger: hsl(0 84% 60%);
+
+  /* Display font */
+  --font-display: 'Space Grotesk', sans-serif;
 }
 
-/* Financial Terminal Modernism Theme */
+/* CARLOS Hub — SGS Orange Theme */
 :root {
-  --primary: oklch(0.55 0.20 230);
-  --primary-foreground: oklch(0.98 0.01 230);
-  --sidebar-primary: oklch(0.50 0.18 230);
-  --sidebar-primary-foreground: oklch(0.98 0.01 230);
-  --chart-1: oklch(0.65 0.18 155);
-  --chart-2: oklch(0.55 0.20 230);
-  --chart-3: oklch(0.75 0.15 85);
-  --chart-4: oklch(0.65 0.22 25);
-  --chart-5: oklch(0.60 0.15 280);
+  --background: hsl(210 20% 98%);
+  --foreground: hsl(230 25% 14%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(230 25% 14%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(230 25% 14%);
+  --primary: hsl(20 90% 54%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(210 14% 89%);
+  --secondary-foreground: hsl(230 25% 14%);
+  --muted: hsl(210 14% 89%);
+  --muted-foreground: hsl(215 14% 45%);
+  --accent: hsl(210 14% 93%);
+  --accent-foreground: hsl(230 25% 14%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(214 20% 90%);
+  --input: hsl(214 20% 90%);
+  --ring: hsl(20 90% 54%);
   --radius: 0.5rem;
-  
-  /* Deep navy background */
-  --background: oklch(0.15 0.03 240);
-  --foreground: oklch(0.92 0.01 240);
-  
-  /* Cards with subtle elevation */
-  --card: oklch(0.18 0.03 240);
-  --card-foreground: oklch(0.92 0.01 240);
-  
-  --popover: oklch(0.18 0.03 240);
-  --popover-foreground: oklch(0.92 0.01 240);
-  
-  /* Muted slate for secondary info */
-  --secondary: oklch(0.25 0.03 240);
-  --secondary-foreground: oklch(0.85 0.01 240);
-  
-  --muted: oklch(0.22 0.03 240);
-  --muted-foreground: oklch(0.60 0.02 240);
-  
-  --accent: oklch(0.25 0.03 240);
-  --accent-foreground: oklch(0.92 0.01 240);
-  
-  --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(0.98 0.01 25);
-  
-  --border: oklch(0.25 0.03 240);
-  --input: oklch(0.22 0.03 240);
-  --ring: oklch(0.55 0.20 230);
-  
-  --sidebar: oklch(0.16 0.03 240);
-  --sidebar-foreground: oklch(0.92 0.01 240);
-  --sidebar-accent: oklch(0.22 0.03 240);
-  --sidebar-accent-foreground: oklch(0.92 0.01 240);
-  --sidebar-border: oklch(0.25 0.03 240);
-  --sidebar-ring: oklch(0.55 0.20 230);
+  --chart-1: hsl(20 90% 54%);
+  --chart-2: hsl(204 70% 53%);
+  --chart-3: hsl(145 63% 42%);
+  --chart-4: hsl(282 44% 47%);
+  --chart-5: hsl(45 93% 47%);
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 5% 26%);
+  --sidebar-primary: hsl(20 90% 54%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 5% 96%);
+  --sidebar-accent-foreground: hsl(240 6% 10%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(20 90% 54%);
+}
+
+.dark {
+  --background: hsl(240 33% 14%);
+  --foreground: hsl(210 20% 98%);
+  --card: hsl(240 20% 18%);
+  --card-foreground: hsl(210 20% 98%);
+  --popover: hsl(240 20% 18%);
+  --popover-foreground: hsl(210 20% 98%);
+  --primary: hsl(20 90% 54%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(210 32% 24%);
+  --secondary-foreground: hsl(210 20% 98%);
+  --muted: hsl(210 20% 22%);
+  --muted-foreground: hsl(215 14% 65%);
+  --accent: hsl(210 20% 22%);
+  --accent-foreground: hsl(210 20% 98%);
+  --destructive: hsl(0 62% 30%);
+  --destructive-foreground: hsl(210 20% 98%);
+  --border: hsl(210 20% 22%);
+  --input: hsl(210 20% 22%);
+  --ring: hsl(20 90% 54%);
+  --sidebar: hsl(240 33% 12%);
+  --sidebar-foreground: hsl(210 20% 90%);
+  --sidebar-primary: hsl(20 90% 54%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 15% 18%);
+  --sidebar-accent-foreground: hsl(210 20% 90%);
+  --sidebar-border: hsl(240 15% 20%);
+  --sidebar-ring: hsl(20 90% 54%);
 }
 
 @layer base {
@@ -103,6 +131,9 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -115,10 +146,20 @@
   input[type="radio"]:not(:disabled) {
     @apply cursor-pointer;
   }
-  
-  /* Financial data styling */
   .font-mono {
     font-family: 'JetBrains Mono', 'Courier New', monospace;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .bg-sgs-dark {
+    background-color: hsl(240 33% 14%);
+  }
+  .bg-sgs-charcoal {
+    background-color: hsl(210 32% 24%);
   }
 }
 
@@ -150,33 +191,49 @@
       max-width: 1400px;
     }
   }
-  
-  /* Financial Terminal specific utilities */
+
   .card-elevated {
     @apply bg-card border border-border shadow-lg;
   }
-  
+
+  .card-hover {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -4px rgb(0 0 0 / 0.2);
+  }
+
+  .glass {
+    background: hsl(240 20% 18% / 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(210 20% 22% / 0.5);
+  }
+
   .badge-success {
-    @apply bg-[oklch(0.65_0.18_155)] text-white;
+    @apply bg-success text-white;
   }
-  
   .badge-warning {
-    @apply bg-[oklch(0.75_0.15_85)] text-[oklch(0.15_0.03_85)];
+    @apply bg-warning text-black;
   }
-  
   .badge-danger {
-    @apply bg-[oklch(0.65_0.22_25)] text-white;
+    @apply bg-danger text-white;
   }
-  
   .text-success {
-    color: oklch(0.65 0.18 155);
+    color: hsl(145 63% 42%);
   }
-  
   .text-warning {
-    color: oklch(0.75 0.15 85);
+    color: hsl(45 93% 47%);
   }
-  
   .text-danger {
-    color: oklch(0.65 0.22 25);
+    color: hsl(0 84% 60%);
   }
+}
+
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+.animate-bounce-down {
+  animation: bounce-down 2s infinite;
 }
