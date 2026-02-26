@@ -6,6 +6,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { PresentationProvider } from "./contexts/PresentationContext";
 import { DemoModeProvider } from "./contexts/DemoModeContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
 import { MainLayout } from "./components/layout/MainLayout";
 import { FeedbackFAB } from "./components/feedback/FeedbackFAB";
 import { initClarityTracking } from "./utils/clarityTracking";
@@ -70,17 +71,19 @@ function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <PresentationProvider>
-            <DemoModeProvider>
-              <Toaster />
-              <MainLayout>
-                <Router />
-              </MainLayout>
-              <FeedbackFAB />
-            </DemoModeProvider>
-          </PresentationProvider>
-        </TooltipProvider>
+        <ThemeProvider defaultTheme="dark">
+          <TooltipProvider>
+            <PresentationProvider>
+              <DemoModeProvider>
+                <Toaster />
+                <MainLayout>
+                  <Router />
+                </MainLayout>
+                <FeedbackFAB />
+              </DemoModeProvider>
+            </PresentationProvider>
+          </TooltipProvider>
+        </ThemeProvider>
       </QueryClientProvider>
     </ErrorBoundary>
   );
