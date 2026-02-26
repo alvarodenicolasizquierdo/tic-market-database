@@ -5,10 +5,9 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { 
-  ArrowLeft, 
-  ArrowUpDown, 
-  ArrowUp, 
+import {
+  ArrowUpDown,
+  ArrowUp,
   ArrowDown,
   Search,
   Filter,
@@ -99,30 +98,24 @@ export default function Companies() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       {/* Header */}
-      <div className="bg-card border-b border-border">
-        <div className="container py-6">
-          <Link href="/">
-            <Button variant="ghost" className="mb-4">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Dashboard
-            </Button>
-          </Link>
-          
-          <h1 className="text-4xl font-bold mb-2">All Companies</h1>
+      <section className="relative overflow-hidden bg-sgs-dark py-12">
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
+        <div className="relative container">
+          <h1 className="font-display text-3xl font-bold mb-2">All Companies</h1>
           <p className="text-muted-foreground">
             Comprehensive table view of {companies.length} TIC sector platforms
           </p>
         </div>
-      </div>
+      </section>
 
       <div className="container py-8">
         {/* Filters */}
         <Card className="card-elevated p-6 mb-6">
           <div className="flex items-center gap-4 mb-4">
             <Filter className="h-5 w-5 text-muted-foreground" />
-            <h3 className="font-semibold">Filters & Search</h3>
+            <h3 className="font-display font-semibold">Filters & Search</h3>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

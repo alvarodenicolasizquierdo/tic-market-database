@@ -1,6 +1,4 @@
-import { Link } from 'wouter';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft, FileText } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { Streamdown } from 'streamdown';
 import { useEffect, useState } from 'react';
 
@@ -16,24 +14,12 @@ export default function Report() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <div className="bg-card border-b border-border sticky top-0 z-10">
-        <div className="container py-4">
-          <Link href="/">
-            <Button variant="ghost" size="sm">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Dashboard
-            </Button>
-          </Link>
-        </div>
-      </div>
-
       <div className="container py-8">
         <div className="max-w-4xl mx-auto">
           <div className="mb-8 flex items-center gap-3">
             <FileText className="h-8 w-8 text-primary" />
             <div>
-              <h1 className="text-3xl font-bold">Full Market Report</h1>
+              <h1 className="font-display text-3xl font-bold">Full Market Report</h1>
               <p className="text-muted-foreground">Comprehensive TIC sector analysis</p>
             </div>
           </div>
