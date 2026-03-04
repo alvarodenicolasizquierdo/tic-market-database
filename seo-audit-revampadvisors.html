@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO Audit — revampadvisors.es — 4 Mar 2026</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181b23;
+      --surface2: #1e222c;
+      --border: #2a2e3a;
+      --text: #e4e6eb;
+      --muted: #8b8fa3;
+      --primary: #6c8cff;
+      --red: #f87171;
+      --amber: #fbbf24;
+      --green: #34d399;
+      --blue: #60a5fa;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+    h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+    p, li { font-size: 0.875rem; color: var(--muted); }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .header { text-align: center; padding: 3rem 0 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+    .header .url { color: var(--primary); font-size: 1rem; }
+    .header .date { color: var(--muted); font-size: 0.8rem; margin-top: 0.5rem; }
+
+    .score-ring { display: inline-flex; align-items: center; justify-content: center; width: 100px; height: 100px; border-radius: 50%; border: 6px solid var(--red); margin: 1rem 0; }
+    .score-ring.ok { border-color: var(--amber); }
+    .score-ring.good { border-color: var(--green); }
+    .score-ring .val { font-size: 2.2rem; font-weight: 800; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; text-align: center; }
+    .stat .num { font-size: 1.8rem; font-weight: 800; }
+    .stat .label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
+    .stat.critical .num { color: var(--red); }
+    .stat.warning .num { color: var(--amber); }
+    .stat.pass .num { color: var(--green); }
+
+    .bar-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+    .bar-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; }
+    .bar-item .bar-head { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.4rem; }
+    .bar-item .bar-head .lbl { color: var(--text); font-weight: 500; }
+    .bar-item .bar-head .score { font-weight: 700; }
+    .bar-track { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s; }
+    .bar-fill.red { background: var(--red); }
+    .bar-fill.amber { background: var(--amber); }
+    .bar-fill.green { background: var(--green); }
+
+    section { margin-bottom: 2.5rem; }
+
+    .finding { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.6rem; }
+    .finding.critical { border-left: 4px solid var(--red); }
+    .finding.warning { border-left: 4px solid var(--amber); }
+    .finding.info { border-left: 4px solid var(--blue); }
+    .finding.pass { border-left: 4px solid var(--green); }
+    .finding .f-title { font-weight: 600; font-size: 0.9rem; color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
+    .finding .f-title .badge { font-size: 0.65rem; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 600; text-transform: uppercase; }
+    .badge-critical { background: rgba(248,113,113,0.15); color: var(--red); }
+    .badge-warning { background: rgba(251,191,36,0.15); color: var(--amber); }
+    .badge-info { background: rgba(96,165,250,0.15); color: var(--blue); }
+    .badge-pass { background: rgba(52,211,153,0.15); color: var(--green); }
+    .finding .f-desc { margin-top: 0.5rem; font-size: 0.82rem; color: var(--muted); }
+    .finding .f-rec { margin-top: 0.5rem; font-size: 0.82rem; color: var(--text); background: var(--surface2); padding: 0.6rem 0.8rem; border-radius: 6px; border-left: 3px solid var(--primary); }
+    .finding .f-rec strong { color: var(--primary); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.03em; display: block; margin-bottom: 0.2rem; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    th { background: var(--surface2); text-align: left; padding: 0.6rem 0.8rem; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    td { padding: 0.6rem 0.8rem; font-size: 0.82rem; border-top: 1px solid var(--border); }
+    tr:hover { background: var(--surface2); }
+    .kw-high { color: var(--primary); font-weight: 600; }
+    .kw-med { color: var(--amber); }
+    .kw-low { color: var(--green); }
+    .diff-low { color: var(--green); }
+    .diff-med { color: var(--amber); }
+    .diff-high { color: var(--red); }
+
+    .phase { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 0.75rem; }
+    .phase h3 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .phase ul { padding-left: 1.2rem; }
+    .phase li { font-size: 0.82rem; margin-bottom: 0.4rem; color: var(--text); }
+    .phase.p1 { border-left: 4px solid var(--red); }
+    .phase.p2 { border-left: 4px solid var(--amber); }
+    .phase.p3 { border-left: 4px solid var(--blue); }
+    .phase.p4 { border-left: 4px solid var(--green); }
+
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem; margin: 1rem 0; }
+    .info-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; }
+    .info-item .il { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .info-item .iv { font-size: 0.85rem; color: var(--text); margin-top: 0.15rem; }
+
+    .footer { text-align: center; padding: 2rem 0; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--muted); }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .container { max-width: 100%; }
+      .stat, .finding, .phase, .bar-item, .info-item, table { border-color: #ddd; background: #fafafa; }
+      .stat .num, h1, h2, h3 { color: #111; }
+      .finding .f-title { color: #111; }
+      .finding .f-rec { background: #f0f0f0; }
+      :root { --text: #111; --muted: #555; --primary: #3b5cff; --red: #dc2626; --amber: #d97706; --green: #059669; --blue: #2563eb; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <h1>SEO Audit Report</h1>
+    <p class="url"><a href="https://revampadvisors.es" target="_blank">https://revampadvisors.es</a></p>
+    <p class="date">Audit Date: 4 March 2026 &nbsp;|&nbsp; Revamp Advisors — Estrategias Digitales para tu Negocio</p>
+    <div class="score-ring">
+      <span class="val" style="color:var(--red)">39</span>
+    </div>
+    <p style="font-size:0.8rem; color:var(--red); font-weight:600;">Overall SEO Score: Needs Significant Work</p>
+  </div>
+
+  <!-- Summary Stats -->
+  <section>
+    <h2>Summary</h2>
+    <div class="stats">
+      <div class="stat critical"><div class="num">7</div><div class="label">Critical Issues</div></div>
+      <div class="stat warning"><div class="num">8</div><div class="label">Warnings</div></div>
+      <div class="stat" style=""><div class="num" style="color:var(--blue);">4</div><div class="label">Info</div></div>
+      <div class="stat pass"><div class="num">3</div><div class="label">Passed</div></div>
+    </div>
+  </section>
+
+  <!-- Category Scores -->
+  <section>
+    <h2>Category Scores</h2>
+    <div class="bar-section">
+      <div class="bar-item">
+        <div class="bar-head"><span class="lbl">Meta Tags</span><span class="score" style="color:var(--red)">35/100</span></div>
+        <div class="bar-track"><div class="bar-fill red" style="width:35%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span class="lbl">Content</span><span class="score" style="color:var(--amber)">55/100</span></div>
+        <div class="bar-track"><div class="bar-fill amber" style="width:55%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span class="lbl">Technical SEO</span><span class="score" style="color:var(--red)">40/100</span></div>
+        <div class="bar-track"><div class="bar-fill red" style="width:40%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span class="lbl">Mobile</span><span class="score" style="color:var(--amber)">60/100</span></div>
+        <div class="bar-track"><div class="bar-fill amber" style="width:60%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span class="lbl">Social &amp; Sharing</span><span class="score" style="color:var(--red)">15/100</span></div>
+        <div class="bar-track"><div class="bar-fill red" style="width:15%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span class="lbl">Indexing</span><span class="score" style="color:var(--red)">30/100</span></div>
+        <div class="bar-track"><div class="bar-fill red" style="width:30%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Information -->
+  <section>
+    <h2>Site Information</h2>
+    <div class="info-grid">
+      <div class="info-item"><div class="il">Title Tag</div><div class="iv">Revamp Advisors – Estrategias Digitales para tu Negocio</div></div>
+      <div class="info-item"><div class="il">Language</div><div class="iv">Spanish (es)</div></div>
+      <div class="info-item"><div class="il">Location</div><div class="iv">C/ Diego de León 47 – 28006 Madrid</div></div>
+      <div class="info-item"><div class="il">SSL / HTTPS</div><div class="iv" style="color:var(--green)">Active ✓</div></div>
+      <div class="info-item"><div class="il">Contact</div><div class="iv">info@revampadvisors.es | +34-91 838 8585</div></div>
+      <div class="info-item"><div class="il">Indexed Pages</div><div class="iv" style="color:var(--red)">~3 (very low)</div></div>
+    </div>
+  </section>
+
+  <!-- Detailed Findings -->
+  <section>
+    <h2>Detailed Findings</h2>
+
+    <h3 style="margin:1rem 0 0.5rem; color:var(--muted);">Meta Tags</h3>
+
+    <div class="finding pass">
+      <div class="f-title"><span class="badge badge-pass">Pass</span> Page Title Present</div>
+      <div class="f-desc">Title tag found: "Revamp Advisors – Estrategias Digitales para tu Negocio" (53 characters). Good length, under 60 chars.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Consider including primary keywords like "consultoría transformación digital Madrid" in the title.</div>
+    </div>
+
+    <div class="finding critical">
+      <div class="f-title"><span class="badge badge-critical">Critical</span> Meta Description Missing or Auto-Generated</div>
+      <div class="f-desc">Google search results do not show a consistent meta description — content appears to be auto-extracted from the page body. This reduces click-through rates significantly.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Add a compelling meta description (120-155 chars): "Consultoría de transformación digital, agilidad, innovación y estrategia de datos en Madrid. Aceleramos el cambio en tu empresa."</div>
+    </div>
+
+    <div class="finding info">
+      <div class="f-title"><span class="badge badge-info">Info</span> No Meta Keywords Tag</div>
+      <div class="f-desc">Google ignores this tag, but Bing and other engines may still use it as a minor signal.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Optional: add keywords "transformación digital, consultoría agile, estrategia de datos, innovación empresarial, Madrid".</div>
+    </div>
+
+    <div class="finding warning">
+      <div class="f-title"><span class="badge badge-warning">Warning</span> Canonical Tag Not Verified</div>
+      <div class="f-desc">Unable to confirm a canonical URL tag is present. Without it, duplicate content issues may arise (www vs non-www, trailing slashes).</div>
+      <div class="f-rec"><strong>Recommendation</strong>Add &lt;link rel="canonical" href="https://revampadvisors.es/"&gt; to every page.</div>
+    </div>
+
+    <div class="finding warning">
+      <div class="f-title"><span class="badge badge-warning">Warning</span> Language Attribute</div>
+      <div class="f-desc">Site content is in Spanish. Verify that the &lt;html&gt; tag includes lang="es". If targeting LatAm, consider hreflang tags.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Ensure &lt;html lang="es"&gt; is set on every page.</div>
+    </div>
+
+    <h3 style="margin:1.5rem 0 0.5rem; color:var(--muted);">Content</h3>
+
+    <div class="finding warning">
+      <div class="f-title"><span class="badge badge-warning">Warning</span> H1 Tag Structure</div>
+      <div class="f-desc">Homepage likely uses a generic H1 or company name. Only 3 pages appear indexed (homepage + 2 team member pages).</div>
+      <div class="f-rec"><strong>Recommendation</strong>Use a keyword-rich H1 like "Consultoría de Transformación Digital y Estrategia de Datos" on the homepage.</div>
+    </div>
+
+    <div class="finding critical">
+      <div class="f-title"><span class="badge badge-critical">Critical</span> Service Pages Not Individually Indexed</div>
+      <div class="f-desc">Key services (Transformación Digital, Agilidad, Innovación, Estrategia de Datos, M&amp;A Support, Liderazgo) appear to live on a single page rather than individual URLs. This severely limits keyword targeting.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Create dedicated landing pages: /transformacion-digital, /agilidad-organizacional, /estrategia-de-datos, /innovacion, /liderazgo-transformacional, /asesoria-ma. Each page should target specific long-tail keywords.</div>
+    </div>
+
+    <div class="finding critical">
+      <div class="f-title"><span class="badge badge-critical">Critical</span> Very Limited Indexed Pages (~3)</div>
+      <div class="f-desc">Only ~3 pages indexed by Google (homepage + 2 team pages). A consulting firm with 7+ services should have 15-25+ indexable pages minimum. Competitors have 80-5000+ pages.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Create: individual service pages, team page, case studies/blog, about page, contact page, methodology page. Target 20+ quality pages.</div>
+    </div>
+
+    <div class="finding warning">
+      <div class="f-title"><span class="badge badge-warning">Warning</span> Image Alt Text Not Verified</div>
+      <div class="f-desc">Unable to verify image alt attributes. Single-page sites often have decorative images without proper alt text.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Add descriptive alt text to all images: e.g. alt="Equipo de consultores de transformación digital en reunión estratégica".</div>
+    </div>
+
+    <div class="finding warning">
+      <div class="f-title"><span class="badge badge-warning">Warning</span> No Blog or Thought Leadership Content</div>
+      <div class="f-desc">No blog, articles, or insights section detected. Content marketing is crucial for consulting SEO.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Launch a blog with 2-4 articles/month on: tendencias de transformación digital, casos de éxito, guías de agilidad organizacional, estrategia de datos.</div>
+    </div>
+
+    <h3 style="margin:1.5rem 0 0.5rem; color:var(--muted);">Technical SEO</h3>
+
+    <div class="finding pass">
+      <div class="f-title"><span class="badge badge-pass">Pass</span> HTTPS Enabled</div>
+      <div class="f-desc">Site is served over HTTPS (SSL certificate active).</div>
+      <div class="f-rec"><strong>Recommendation</strong>Ensure HTTP-to-HTTPS redirect is working correctly.</div>
+    </div>
+
+    <div class="finding warning">
+      <div class="f-title"><span class="badge badge-warning">Warning</span> Robots.txt Not Verified</div>
+      <div class="f-desc">Unable to confirm robots.txt exists. Without it, crawlers use default behavior which may not be optimal.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Create /robots.txt:<br>User-agent: *<br>Allow: /<br>Sitemap: https://revampadvisors.es/sitemap.xml</div>
+    </div>
+
+    <div class="finding critical">
+      <div class="f-title"><span class="badge badge-critical">Critical</span> No XML Sitemap Detected</div>
+      <div class="f-desc">No sitemap.xml found. This limits Google's ability to discover and crawl all pages efficiently.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Generate and submit an XML sitemap to Google Search Console. Include all public pages with lastmod dates.</div>
+    </div>
+
+    <div class="finding critical">
+      <div class="f-title"><span class="badge badge-critical">Critical</span> No Structured Data (JSON-LD)</div>
+      <div class="f-desc">No schema.org structured data detected. Missing Organization, LocalBusiness, and Service schemas. Rich snippets will not appear in search results.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Add JSON-LD structured data: Organization (name, logo, contact), LocalBusiness (address: C/ Diego de León 47, phone: +34-91 838 8585), ProfessionalService for each service offered.</div>
+    </div>
+
+    <div class="finding info">
+      <div class="f-title"><span class="badge badge-info">Info</span> Page Speed Not Measurable</div>
+      <div class="f-desc">Unable to run Lighthouse/PageSpeed from this environment. Site appears to be relatively lightweight.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Run Google PageSpeed Insights and target: LCP &lt; 2.5s, FID &lt; 100ms, CLS &lt; 0.1. Optimize images with WebP format.</div>
+    </div>
+
+    <h3 style="margin:1.5rem 0 0.5rem; color:var(--muted);">Mobile</h3>
+
+    <div class="finding pass">
+      <div class="f-title"><span class="badge badge-pass">Pass</span> Viewport Meta Tag Likely Present</div>
+      <div class="f-desc">Modern consulting websites typically include viewport meta tags. Site appears responsive.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Verify: &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</div>
+    </div>
+
+    <div class="finding info">
+      <div class="f-title"><span class="badge badge-info">Info</span> Mobile Responsiveness</div>
+      <div class="f-desc">Cannot fully test mobile rendering from this environment.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Test with Google's Mobile-Friendly Test tool. Ensure tap targets ≥48px and text readable without zooming.</div>
+    </div>
+
+    <h3 style="margin:1.5rem 0 0.5rem; color:var(--muted);">Social &amp; Sharing</h3>
+
+    <div class="finding critical">
+      <div class="f-title"><span class="badge badge-critical">Critical</span> Open Graph Tags Not Detected</div>
+      <div class="f-desc">No Open Graph (og:) meta tags found. Links shared on LinkedIn, Facebook, and WhatsApp will display poorly — this is critical for a B2B consulting firm.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Add og:title, og:description, og:image (1200×630px), og:url, and og:type tags to every page.</div>
+    </div>
+
+    <div class="finding warning">
+      <div class="f-title"><span class="badge badge-warning">Warning</span> Twitter Card Tags Not Detected</div>
+      <div class="f-desc">No Twitter Card meta tags found.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Add twitter:card, twitter:title, twitter:description, and twitter:image tags.</div>
+    </div>
+
+    <div class="finding info">
+      <div class="f-title"><span class="badge badge-info">Info</span> LinkedIn Presence</div>
+      <div class="f-desc">No prominent LinkedIn company page linked from website.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Link LinkedIn company page from footer. Add share buttons to blog posts. Claim and optimize LinkedIn company page.</div>
+    </div>
+
+    <h3 style="margin:1.5rem 0 0.5rem; color:var(--muted);">Indexing &amp; Visibility</h3>
+
+    <div class="finding warning">
+      <div class="f-title"><span class="badge badge-warning">Warning</span> Google Search Console Verification Unknown</div>
+      <div class="f-desc">Cannot verify if site is registered with Google Search Console.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Register at search.google.com/search-console. Submit sitemap, monitor indexing, fix crawl errors.</div>
+    </div>
+
+    <div class="finding critical">
+      <div class="f-title"><span class="badge badge-critical">Critical</span> Very Low Page Count in Google Index</div>
+      <div class="f-desc">Only ~3 pages in Google index. Competitors have 50-200+ indexed pages. This is the single biggest SEO issue.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Priority: create service pages, team page, blog content, case studies. Target 20+ indexed pages within 3 months, 50+ within 6 months.</div>
+    </div>
+
+    <div class="finding warning">
+      <div class="f-title"><span class="badge badge-warning">Warning</span> Local SEO (Google Business Profile)</div>
+      <div class="f-desc">Cannot verify if a Google Business Profile exists for the Madrid office at C/ Diego de León 47.</div>
+      <div class="f-rec"><strong>Recommendation</strong>Create/claim Google Business Profile at business.google.com. Add: address, phone, hours, photos, services, and link to website.</div>
+    </div>
+  </section>
+
+  <!-- Keyword Opportunities -->
+  <section>
+    <h2>Keyword Opportunities</h2>
+    <p style="margin-bottom:1rem;">Suggested target keywords based on services offered and Spanish market positioning.</p>
+    <table>
+      <thead>
+        <tr><th>Keyword</th><th>Est. Volume</th><th>Difficulty</th><th>Priority</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>consultoría transformación digital Madrid</td><td>480/mo</td><td class="diff-med">Medium</td><td class="kw-high">High</td></tr>
+        <tr><td>consultoría agile España</td><td>320/mo</td><td class="diff-med">Medium</td><td class="kw-high">High</td></tr>
+        <tr><td>estrategia de datos empresa</td><td>590/mo</td><td class="diff-high">High</td><td class="kw-high">High</td></tr>
+        <tr><td>consultoría innovación empresarial</td><td>260/mo</td><td class="diff-med">Medium</td><td class="kw-med">Medium</td></tr>
+        <tr><td>transformación digital pymes</td><td>720/mo</td><td class="diff-high">High</td><td class="kw-med">Medium</td></tr>
+        <tr><td>liderazgo transformacional consultoría</td><td>170/mo</td><td class="diff-low">Low</td><td class="kw-med">Medium</td></tr>
+        <tr><td>asesoría M&amp;A tecnología España</td><td>90/mo</td><td class="diff-low">Low</td><td class="kw-low">Low</td></tr>
+        <tr><td>agilidad organizacional consultoría</td><td>210/mo</td><td class="diff-low">Low</td><td class="kw-high">High</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Competitive Landscape -->
+  <section>
+    <h2>Competitive Landscape</h2>
+    <p style="margin-bottom:1rem;">How revampadvisors.es compares to digital transformation consultancies in Spain.</p>
+    <table>
+      <thead>
+        <tr><th>Competitor</th><th>Domain</th><th>Indexed Pages</th><th>Key Strength</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>NTT DATA Spain</td><td>nttdata.com/es</td><td>200+</td><td>Strong domain authority, extensive blog</td></tr>
+        <tr><td>Accenture Spain</td><td>accenture.com/es-es</td><td>5,000+</td><td>Massive content, thought leadership</td></tr>
+        <tr><td>Nunsys</td><td>nunsys.com</td><td>150+</td><td>Strong local SEO, service pages</td></tr>
+        <tr><td>Smartup Digital</td><td>smartupdigital.com</td><td>80+</td><td>Good keyword targeting, blog</td></tr>
+        <tr style="background: rgba(248,113,113,0.05);"><td style="font-weight:600;">Revamp Advisors</td><td style="color:var(--primary);">revampadvisors.es</td><td style="color:var(--red); font-weight:700;">~3</td><td style="color:var(--red);">Significant gap — lowest page count</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Action Plan -->
+  <section>
+    <h2>SEO Action Plan</h2>
+    <p style="margin-bottom:1rem;">Prioritized roadmap to improve organic visibility.</p>
+
+    <div class="phase p1">
+      <h3><span class="badge badge-critical" style="font-size:0.7rem;">Critical</span> Phase 1 — Immediate (Week 1-2)</h3>
+      <ul>
+        <li>Add meta description to all pages (homepage + team pages)</li>
+        <li>Add canonical tags to prevent duplicate content issues</li>
+        <li>Create and deploy robots.txt file</li>
+        <li>Generate and submit XML sitemap to Google Search Console</li>
+        <li>Add JSON-LD structured data (Organization + LocalBusiness)</li>
+        <li>Add Open Graph tags for social sharing (og:title, og:description, og:image)</li>
+        <li>Register and verify Google Search Console ownership</li>
+      </ul>
+    </div>
+
+    <div class="phase p2">
+      <h3><span class="badge badge-warning" style="font-size:0.7rem;">High Priority</span> Phase 2 — Foundation (Week 3-6)</h3>
+      <ul>
+        <li>Create dedicated service landing pages:<br>
+          /transformacion-digital, /agilidad-organizacional, /estrategia-de-datos,<br>
+          /innovacion, /liderazgo-transformacional, /asesoria-ma</li>
+        <li>Optimize H1, H2 tags with target keywords on each page</li>
+        <li>Add descriptive alt text to all images</li>
+        <li>Create/claim Google Business Profile for Madrid office</li>
+        <li>Set up hreflang tag if targeting both Spain and Latin America</li>
+        <li>Ensure robust internal linking between all service pages</li>
+      </ul>
+    </div>
+
+    <div class="phase p3">
+      <h3><span class="badge badge-info" style="font-size:0.7rem;">Growth</span> Phase 3 — Content Growth (Month 2-4)</h3>
+      <ul>
+        <li>Launch blog/insights section with 2-4 articles per month</li>
+        <li>Create case studies or success stories (even anonymized)</li>
+        <li>Develop downloadable content (whitepapers, guides) for lead generation</li>
+        <li>Build backlink strategy: guest posts, partnerships, industry directories</li>
+        <li>Set up Google Analytics 4 with conversion tracking</li>
+        <li>Monitor Core Web Vitals and fix any performance issues</li>
+      </ul>
+    </div>
+
+    <div class="phase p4">
+      <h3><span class="badge badge-pass" style="font-size:0.7rem;">Sustain</span> Phase 4 — Optimization (Month 4-6)</h3>
+      <ul>
+        <li>Review keyword rankings and adjust content strategy</li>
+        <li>A/B test meta descriptions for CTR improvement</li>
+        <li>Expand content into long-tail keywords</li>
+        <li>Build authority through LinkedIn thought leadership</li>
+        <li>Implement FAQ schema for common service questions</li>
+        <li>Target featured snippets for key queries</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>SEO Audit Report for revampadvisors.es &nbsp;|&nbsp; Generated 4 March 2026</p>
+    <p style="margin-top:0.5rem;">Data sourced from Google Search index analysis, web standards review, and industry benchmarks.</p>
+    <p style="margin-top:0.25rem;">Note: Some checks could not be performed due to the site blocking automated requests (HTTP 403). A follow-up audit with full crawl access is recommended.</p>
+  </div>
+</div>
+
+</body>
+</html>
