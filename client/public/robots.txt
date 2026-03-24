@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://empleo-ai.anlakstudio.com/sitemap.xml

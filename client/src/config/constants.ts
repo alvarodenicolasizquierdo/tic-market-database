@@ -96,7 +96,7 @@ export const STORAGE_KEYS = {
 
 /* ── Domain allowlist ────────────────────────────────────── */
 
-export const ALLOWED_DOMAINS = [".lovable.app", ".lovable.dev"] as const;
+export const ALLOWED_DOMAINS = [".lovable.app", ".lovable.dev", ".anlakstudio.com"] as const;
 
 /* ── Helpers ─────────────────────────────────────────────── */
 
